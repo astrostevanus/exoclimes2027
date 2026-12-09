@@ -11,18 +11,31 @@
             // GitHub Pages matches paths case-sensitively, so links such as
             // /ExoSLAM.html or /soc.html would otherwise 404. Redirect any path
             // that matches a site page ignoring case and the .html extension.
+            // Also redirect pages that were renamed or moved off this site.
             // Add new top-level pages to this list.
             (function () {
-                var pages = ["index.html", "about.html", "exoclimes_viii.html", "exoslam.html",
-                             "exoconnect.html", "register.html", "logistics_viii.html",
-                             "SOC.html", "LOC.html", "faq.html", "code-of-conduct.html"];
+                var pages = ["index.html", "about.html", "exoclimes.html", "exoslam.html",
+                             "exoconnect.html", "register.html", "logistics.html",
+                             "SOC.html", "LOC.html", "faq.html"];
+                // Former page names, lowercased and without the .html extension.
+                var renamed = {"exoclimes_viii": "exoclimes.html", "logistics_viii": "logistics.html"};
+                // The Exoclimes VII site is served from the upstream repository.
+                var viiArchive = "https://exoclim.github.io/exoclimes2023/";
                 var key = window.location.pathname.replace(/^\/+|\/+$/g, "")
                                                   .replace(/\.html?$/i, "").toLowerCase();
+                var target = null;
                 for (var i = 0; i < pages.length; i++) {
                     if (pages[i].replace(/\.html$/, "").toLowerCase() === key) {
-                        window.location.replace("/" + pages[i] + window.location.search + window.location.hash);
-                        return;
+                        target = pages[i];
                     }
+                }
+                if (!target && renamed.hasOwnProperty(key)) {
+                    target = renamed[key];
+                }
+                if (target) {
+                    window.location.replace("/" + target + window.location.search + window.location.hash);
+                } else if (/_exovii|exoclimes_vii(?!i)/.test(key)) {
+                    window.location.replace(viiArchive);
                 }
             })();
         </script>
