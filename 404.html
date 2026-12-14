@@ -1,10 +1,5 @@
 <!doctype html>
 <html>
-    <script>
-        if (/^\/registration%E2%81%A0\/?$/i.test(window.location.pathname)) {
-        window.location.replace("/register.html");
-        }
-    </script>
     <head>
         <title>Exoclimes VIII - Page not found</title>
         <link rel="icon" href="/assets/web/Exo_icon_sns.png" type="image/png">
@@ -22,12 +17,21 @@
                 var pages = ["index.html", "about.html", "exoclimes.html", "exoslam.html",
                              "exoconnect.html", "register.html", "logistics.html",
                              "SOC.html", "LOC.html", "faq.html"];
-                // Former page names, lowercased and without the .html extension.
-                var renamed = {"exoclimes_viii": "exoclimes.html", "logistics_viii": "logistics.html"};
+                // Former or mistyped page names, lowercased and without the .html
+                // extension. "registration" went out in a mailing-list announcement
+                // in December 2026.
+                var renamed = {"exoclimes_viii": "exoclimes.html", "logistics_viii": "logistics.html",
+                               "registration": "register.html"};
                 // The Exoclimes VII site is served from the upstream repository.
                 var viiArchive = "https://exoclim.github.io/exoclimes2023/";
-                var key = window.location.pathname.replace(/^\/+|\/+$/g, "")
-                                                  .replace(/\.html?$/i, "").toLowerCase();
+                // Decode the path and drop invisible characters such as zero-width
+                // spaces and word joiners, which links copied from email or documents
+                // can carry (the announcement link ended in U+2060).
+                var path = window.location.pathname;
+                try { path = decodeURIComponent(path); } catch (e) {}
+                var key = path.replace(/[​-‍⁠﻿]/g, "")
+                              .replace(/^\/+|\/+$/g, "")
+                              .replace(/\.html?$/i, "").toLowerCase();
                 var target = null;
                 for (var i = 0; i < pages.length; i++) {
                     if (pages[i].replace(/\.html$/, "").toLowerCase() === key) {
